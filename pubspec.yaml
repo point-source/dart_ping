@@ -2,7 +2,7 @@ name: dart_ping
 description: >-
   Multi-platform ICMP ping for Dart and Flutter — Windows, macOS, Linux,
   Android, and iOS — with live round-trip statistics and packet-loss summaries.
-version: 10.0.1
+version: 10.0.2
 homepage: https://github.com/point-source/dart_ping
 repository: https://github.com/point-source/dart_ping
 issue_tracker: https://github.com/point-source/dart_ping/issues
@@ -18,8 +18,8 @@ dependencies:
   async: ^2.4.2
   collection: ^1.16.0
   ffi: ^2.1.0
-  hooks: ^2.0.2
-  code_assets: ^1.2.1
+  hooks: ^2.2.0
+  code_assets: ^2.2.0
 
 dev_dependencies:
   coverage: ^1.7.0
