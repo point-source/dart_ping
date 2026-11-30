@@ -1,3 +1,30 @@
+## 10.0.2
+
+Bug-fix release: concurrent pings on iOS no longer claim each other's replies.
+Non-breaking; the public API and the `PingResponse` / `PingError` /
+`PingSummary` shapes are unchanged, and the Windows / macOS / Linux / Android
+subprocess paths are untouched.
+
+### Fixed
+
+- **iOS: concurrent pings no longer cross replies (#106).** Darwin delivers
+  every ICMP echo reply and ICMP error that arrives from the network to every
+  ICMP socket in the process, and the native engine matched replies by sequence
+  number alone, with the same identifier for every run. Overlapping runs
+  therefore claimed each other's replies: a run whose host never answers
+  reported another host's replies (and its address) as its own, pinging several
+  hosts at once mixed their round-trip times, and parallel TTL-limited probes
+  falsely "reached" the target via another run's echo. Each run now takes a
+  unique ICMP identifier and accepts only echo replies and Time Exceeded quotes
+  that carry it. Thanks to @theprantadutta.
+
+### Changed
+
+- **Dependencies:** `hooks` raised to `^2.2.0` and `code_assets` to `^2.2.0`.
+  The iOS build hook now reads `code_assets`' `deploymentVersion` API in place
+  of the deprecated `targetVersion`; the bundled dylib's minimum iOS version is
+  unchanged.
+
 ## 10.0.1
 
 Bug-fix release: the default `Ping('google.com')` now works out of the box on
